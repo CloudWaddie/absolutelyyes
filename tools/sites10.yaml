@@ -1,0 +1,902 @@
+monitored:
+- id: 0
+  domain: www.google.com
+  category: search
+  paths:
+  - /
+  - /search?q=climate+change
+  - /search?q=python+tutorial
+  - /maps
+  - /images
+  - /news
+  - /finance
+  - /preferences
+  - /about
+  - /policies/terms
+- id: 1
+  domain: www.youtube.com
+  category: video
+  paths:
+  - /
+  - /feed/trending
+  - /results?search_query=lofi
+  - /watch?v=dQw4w9WgXcQ
+  - /trending
+  - /new
+  - /login
+  - /about
+  - /help
+  - /terms
+- id: 2
+  domain: www.facebook.com
+  category: social
+  paths:
+  - /
+  - /login
+  - /privacy
+  - /help
+  - /explore
+  - /about
+  - /terms
+  - /settings
+  - /search
+  - /trending
+- id: 3
+  domain: www.instagram.com
+  category: social
+  paths:
+  - /
+  - /explore
+  - /accounts/login
+  - /about
+  - /login
+  - /help
+  - /privacy
+  - /terms
+  - /settings
+  - /search
+- id: 4
+  domain: x.com
+  category: social
+  paths:
+  - /
+  - /explore
+  - /i/flow/login
+  - /tos
+  - /login
+  - /about
+  - /help
+  - /privacy
+  - /terms
+  - /settings
+- id: 5
+  domain: www.reddit.com
+  category: social
+  paths:
+  - /
+  - /r/news
+  - /r/technology
+  - /r/AskReddit
+  - /explore
+  - /login
+  - /about
+  - /help
+  - /privacy
+  - /terms
+- id: 6
+  domain: www.tiktok.com
+  category: social
+  paths:
+  - /
+  - /explore
+  - /legal/terms-of-service
+  - /about
+  - /login
+  - /help
+  - /privacy
+  - /terms
+  - /settings
+  - /search
+- id: 7
+  domain: www.linkedin.com
+  category: social
+  paths:
+  - /
+  - /login
+  - /help
+  - /legal
+  - /explore
+  - /about
+  - /privacy
+  - /terms
+  - /settings
+  - /search
+- id: 8
+  domain: discord.com
+  category: social
+  paths:
+  - /
+  - /login
+  - /nitro
+  - /guidelines
+  - /explore
+  - /about
+  - /help
+  - /privacy
+  - /terms
+  - /settings
+- id: 9
+  domain: www.twitch.tv
+  category: video
+  paths:
+  - /
+  - /directory
+  - /login
+  - /p/terms-of-service
+  - /trending
+  - /new
+  - /about
+  - /help
+  - /terms
+  - /privacy
+- id: 10
+  domain: bsky.app
+  category: social
+  paths:
+  - /
+  - /profile/bsky.app
+  - /about
+  - /login
+  - /explore
+  - /help
+  - /privacy
+  - /terms
+  - /settings
+  - /search
+- id: 11
+  domain: mastodon.social
+  category: social
+  paths:
+  - /
+  - /explore
+  - /about
+  - /auth/sign_in
+  - /login
+  - /help
+  - /privacy
+  - /terms
+  - /settings
+  - /search
+- id: 12
+  domain: www.pinterest.com
+  category: social
+  paths:
+  - /
+  - /ideas
+  - /login
+  - /about
+  - /explore
+  - /help
+  - /privacy
+  - /terms
+  - /settings
+  - /search
+- id: 13
+  domain: web.telegram.org
+  category: social
+  paths:
+  - /
+  - /a/
+  - /k/
+  - /z/
+  - /explore
+  - /login
+  - /about
+  - /help
+  - /privacy
+  - /terms
+- id: 14
+  domain: www.snapchat.com
+  category: social
+  paths:
+  - /
+  - /en-US
+  - /download
+  - /privacy/privacy-policy
+  - /explore
+  - /login
+  - /about
+  - /help
+  - /privacy
+  - /terms
+- id: 15
+  domain: www.tumblr.com
+  category: social
+  paths:
+  - /
+  - /explore
+  - /login
+  - /policy
+  - /about
+  - /help
+  - /privacy
+  - /terms
+  - /settings
+  - /search
+- id: 16
+  domain: www.pornhub.com
+  category: adult
+  paths:
+  - /
+  - /video
+  - /categories
+  - /blog
+  - /best
+  - /new
+  - /top
+  - /random
+  - /tags
+  - /terms
+- id: 17
+  domain: www.xvideos.com
+  category: adult
+  paths:
+  - /
+  - /best/2026-12
+  - /c
+  - /blog
+  - /best
+  - /categories
+  - /new
+  - /top
+  - /random
+  - /tags
+- id: 18
+  domain: www.xhamster.com
+  category: adult
+  paths:
+  - /
+  - /categories
+  - /best
+  - /info/terms
+  - /new
+  - /top
+  - /random
+  - /tags
+  - /terms
+  - /privacy
+- id: 19
+  domain: chaturbate.com
+  category: adult
+  paths:
+  - /
+  - /tags/
+  - /auth/login/
+  - /terms/
+  - /best
+  - /categories
+  - /new
+  - /top
+  - /random
+  - /tags
+- id: 20
+  domain: www.spankbang.com
+  category: adult
+  paths:
+  - /
+  - /trending/
+  - /pornstars/
+  - /faq/
+  - /best
+  - /categories
+  - /new
+  - /top
+  - /random
+  - /tags
+- id: 21
+  domain: www.youporn.com
+  category: adult
+  paths:
+  - /
+  - /categories
+  - /login
+  - /support
+  - /best
+  - /new
+  - /top
+  - /random
+  - /tags
+  - /terms
+- id: 22
+  domain: www.eporner.com
+  category: adult
+  paths:
+  - /
+  - /best-videos/
+  - /categories/
+  - /terms/
+  - /best
+  - /categories
+  - /new
+  - /top
+  - /random
+  - /tags
+- id: 23
+  domain: xhamster.desi
+  category: adult
+  paths:
+  - /
+  - /best/
+  - /tags/
+  - /info/
+  - /best
+  - /categories
+  - /new
+  - /top
+  - /random
+  - /tags
+- id: 24
+  domain: mullvad.net
+  category: vpn
+  paths:
+  - /
+  - /en/vpn/what-is-a-vpn
+  - /en/blog
+  - /en/pricing
+  - /pricing
+  - /features
+  - /servers
+  - /blog
+  - /support
+  - /download
+- id: 25
+  domain: protonvpn.com
+  category: vpn
+  paths:
+  - /
+  - /support
+  - /pricing
+  - /blog
+  - /features
+  - /servers
+  - /download
+  - /about
+  - /terms
+  - /privacy
+- id: 26
+  domain: ivpn.net
+  category: vpn
+  paths:
+  - /
+  - /pricing
+  - /blog
+  - /vpn-protocols
+  - /features
+  - /servers
+  - /support
+  - /download
+  - /about
+  - /terms
+- id: 27
+  domain: ovpn.com
+  category: vpn
+  paths:
+  - /
+  - /en/blog
+  - /en/pricing
+  - /en/features
+  - /pricing
+  - /features
+  - /servers
+  - /blog
+  - /support
+  - /download
+- id: 28
+  domain: airvpn.org
+  category: vpn
+  paths:
+  - /
+  - /features/
+  - /news/
+  - /help/
+  - /pricing
+  - /features
+  - /servers
+  - /blog
+  - /support
+  - /download
+- id: 29
+  domain: nordvpn.com
+  category: vpn
+  paths:
+  - /
+  - /blog
+  - /pricing
+  - /features
+  - /servers
+  - /support
+  - /download
+  - /about
+  - /terms
+  - /privacy
+- id: 30
+  domain: www.expressvpn.com
+  category: vpn
+  paths:
+  - /
+  - /blog
+  - /order
+  - /vpn-server-locations
+  - /pricing
+  - /features
+  - /servers
+  - /support
+  - /download
+  - /about
+- id: 31
+  domain: surfshark.com
+  category: vpn
+  paths:
+  - /
+  - /blog
+  - /pricing
+  - /features
+  - /servers
+  - /support
+  - /download
+  - /about
+  - /terms
+  - /privacy
+- id: 32
+  domain: www.privateinternetaccess.com
+  category: vpn
+  paths:
+  - /
+  - /blog
+  - /pricing
+  - /support
+  - /features
+  - /servers
+  - /download
+  - /about
+  - /terms
+  - /privacy
+- id: 33
+  domain: windscribe.com
+  category: vpn
+  paths:
+  - /
+  - /pricing
+  - /features
+  - /login
+  - /servers
+  - /blog
+  - /support
+  - /download
+  - /about
+  - /terms
+- id: 34
+  domain: www.bbc.com
+  category: news
+  paths:
+  - /
+  - /news
+  - /news/world
+  - /sport
+  - /world
+  - /business
+  - /technology
+  - /science
+  - /health
+  - /opinion
+- id: 35
+  domain: www.nytimes.com
+  category: news
+  paths:
+  - /
+  - /international/
+  - /section/business
+  - /section/technology
+  - /world
+  - /business
+  - /technology
+  - /science
+  - /health
+  - /sport
+- id: 36
+  domain: www.theguardian.com
+  category: news
+  paths:
+  - /
+  - /international
+  - /uk/news
+  - /technology
+  - /world
+  - /business
+  - /science
+  - /health
+  - /sport
+  - /opinion
+- id: 37
+  domain: www.reuters.com
+  category: news
+  paths:
+  - /
+  - /world/
+  - /business/
+  - /technology/
+  - /world
+  - /business
+  - /technology
+  - /science
+  - /health
+  - /sport
+- id: 38
+  domain: apnews.com
+  category: news
+  paths:
+  - /
+  - /hub/world-news
+  - /hub/business
+  - /hub/technology
+  - /world
+  - /business
+  - /technology
+  - /science
+  - /health
+  - /sport
+- id: 39
+  domain: www.npr.org
+  category: news
+  paths:
+  - /
+  - /sections/news/
+  - /sections/world/
+  - /sections/technology/
+  - /world
+  - /business
+  - /technology
+  - /science
+  - /health
+  - /sport
+- id: 40
+  domain: www.amazon.com
+  category: shopping
+  paths:
+  - /
+  - /gp/bestsellers
+  - /gp/help
+  - /gp/customer-preferences
+  - /deals
+  - /help
+  - /cart
+  - /account/login
+  - /about
+  - /returns
+- id: 41
+  domain: www.ebay.com
+  category: shopping
+  paths:
+  - /
+  - /deals
+  - /help/home
+  - /b/bn_7000259856
+  - /help
+  - /cart
+  - /account/login
+  - /about
+  - /returns
+  - /shipping
+- id: 42
+  domain: www.etsy.com
+  category: shopping
+  paths:
+  - /
+  - /c
+  - /help
+  - /market
+  - /deals
+  - /cart
+  - /account/login
+  - /about
+  - /returns
+  - /shipping
+- id: 43
+  domain: www.walmart.com
+  category: shopping
+  paths:
+  - /
+  - /cp/electronics
+  - /help
+  - /account/login
+  - /deals
+  - /cart
+  - /about
+  - /returns
+  - /shipping
+  - /brands
+- id: 44
+  domain: www.aliexpress.com
+  category: shopping
+  paths:
+  - /
+  - /gcp
+  - /help
+  - /login
+  - /deals
+  - /cart
+  - /account/login
+  - /about
+  - /returns
+  - /shipping
+- id: 45
+  domain: www.netflix.com
+  category: video
+  paths:
+  - /
+  - /login
+  - /browse/genre/119
+  - /legal/terms-of-use
+  - /trending
+  - /new
+  - /about
+  - /help
+  - /terms
+  - /privacy
+- id: 46
+  domain: www.spotify.com
+  category: video
+  paths:
+  - /
+  - /us/
+  - /download
+  - /us/legal
+  - /trending
+  - /new
+  - /login
+  - /about
+  - /help
+  - /terms
+- id: 47
+  domain: vimeo.com
+  category: video
+  paths:
+  - /
+  - /features
+  - /log_in
+  - /terms
+  - /trending
+  - /new
+  - /login
+  - /about
+  - /help
+  - /privacy
+- id: 48
+  domain: www.dailymotion.com
+  category: video
+  paths:
+  - /
+  - /us
+  - /login
+  - /legal
+  - /trending
+  - /new
+  - /about
+  - /help
+  - /terms
+  - /privacy
+- id: 49
+  domain: en.wikipedia.org
+  category: reference
+  paths:
+  - /wiki/Main_Page
+  - /wiki/Claude_Shannon
+  - /wiki/Tor_(network)
+  - /wiki/Entropy
+  - /wiki/Special:Random
+  - /wiki/Portal:Current_events
+  - /wiki/Special:Statistics
+  - /wiki/Help:Contents
+  - /wiki/Portal:Arts
+  - /wiki/Wikipedia:About
+- id: 50
+  domain: github.com
+  category: dev
+  paths:
+  - /
+  - /explore
+  - /login
+  - /site/terms
+  - /about
+  - /help
+  - /topics
+  - /trending
+  - /questions
+  - /users
+- id: 51
+  domain: stackoverflow.com
+  category: dev
+  paths:
+  - /
+  - /questions
+  - /users
+  - /help
+  - /explore
+  - /login
+  - /site/terms
+  - /about
+  - /topics
+  - /trending
+- id: 52
+  domain: news.ycombinator.com
+  category: tech
+  paths:
+  - /
+  - /newest
+  - /ask
+  - /news
+  - /en-us/
+  - /downloads
+  - /support
+  - /about
+  - /privacy
+  - /terms
+- id: 53
+  domain: www.cloudflare.com
+  category: tech
+  paths:
+  - /
+  - /plans
+  - /learning
+  - /support
+  - /en-us/
+  - /downloads
+  - /about
+  - /privacy
+  - /terms
+  - /products
+- id: 54
+  domain: www.anthropic.com
+  category: tech
+  paths:
+  - /
+  - /claude
+  - /research
+  - /careers
+  - /en-us/
+  - /downloads
+  - /support
+  - /about
+  - /privacy
+  - /terms
+- id: 55
+  domain: openai.com
+  category: tech
+  paths:
+  - /
+  - /research
+  - /pricing
+  - /blog
+  - /en-us/
+  - /downloads
+  - /support
+  - /about
+  - /privacy
+  - /terms
+- id: 56
+  domain: www.apple.com
+  category: tech
+  paths:
+  - /
+  - /iphone
+  - /support
+  - /legal
+  - /en-us/
+  - /downloads
+  - /about
+  - /privacy
+  - /terms
+  - /products
+- id: 57
+  domain: www.microsoft.com
+  category: tech
+  paths:
+  - /
+  - /en-us/microsoft-365
+  - /en-us/security
+  - /en-us/legal
+  - /en-us/
+  - /downloads
+  - /support
+  - /about
+  - /privacy
+  - /terms
+- id: 58
+  domain: www.coursera.org
+  category: edu
+  paths:
+  - /
+  - /courses
+  - /learn
+  - /about
+  - /help
+  - /signup
+  - /login
+  - /degrees
+  - /certificates
+  - /partners
+- id: 59
+  domain: www.khanacademy.org
+  category: edu
+  paths:
+  - /
+  - /math
+  - /science
+  - /about
+  - /courses
+  - /help
+  - /signup
+  - /login
+  - /degrees
+  - /certificates
+unmonitored:
+- www.imdb.com
+- www.weather.com
+- www.airbnb.com
+- booking.com
+- www.uber.com
+- www.paypal.com
+- www.dropbox.com
+- www.zoom.us
+- slack.com
+- www.notion.so
+- www.figma.com
+- medium.com
+- www.quora.com
+- www.goodreads.com
+- www.allrecipes.com
+- www.espn.com
+- www.nba.com
+- www.fifa.com
+- www.booking.com
+- www.tripadvisor.com
+- www.expedia.com
+- www.ikea.com
+- www.homedepot.com
+- www.target.com
+- www.bestbuy.com
+- www.costco.com
+- www.nike.com
+- www.adidas.com
+- www.zara.com
+- www.hm.com
+- www.chase.com
+- www.bankofamerica.com
+- www.wellsfargo.com
+- www.irs.gov
+- www.usps.com
+- www.dmv.ca.gov
+- www.nih.gov
+- www.cdc.gov
+- www.who.int
+- www.un.org
+- www.nato.int
+- www.imf.org
+- www.mit.edu
+- www.stanford.edu
+- www.harvard.edu
+- www.ox.ac.uk
+- www.cam.ac.uk
+- www.edx.org
+- www.udemy.com
+- www.duolingo.com
+- www.translate.google.com
+- maps.google.com
+- www.bing.com
+- duckduckgo.com
+- www.yahoo.com
+- www.aol.com
+- www.msn.com
+- www.cnn.com
+- www.foxnews.com
+- www.nbcnews.com

@@ -1,0 +1,70 @@
+{
+ "undefended": {
+  "traces": 1900,
+  "mean_pkts": 4161.7,
+  "med_pkts": 3332.5,
+  "med_dur": 26.3,
+  "mean_dur": 28.39,
+  "padding_frac": 0.0
+ },
+ "front": {
+  "traces": 1900,
+  "mean_pkts": 4257.3,
+  "med_pkts": 3418.5,
+  "med_dur": 26.3,
+  "mean_dur": 28.39,
+  "padding_frac": 0.0224,
+  "bw_overhead_pct": 2.3,
+  "lat_overhead_pct": 0.0
+ },
+ "tamaraw": {
+  "traces": 1900,
+  "mean_pkts": 29829.8,
+  "med_pkts": 21100.5,
+  "med_dur": 1888.61,
+  "mean_dur": 22077.3,
+  "padding_frac": 0.8638,
+  "bw_overhead_pct": 616.8,
+  "lat_overhead_pct": 7081.0
+ },
+ "interspace": {
+  "traces": 1900,
+  "mean_pkts": 6577.9,
+  "med_pkts": 5562.5,
+  "med_dur": 26.31,
+  "mean_dur": 28.39,
+  "padding_frac": 0.3673,
+  "bw_overhead_pct": 58.1,
+  "lat_overhead_pct": 0.0
+ },
+ "regulator": {
+  "traces": 1900,
+  "mean_pkts": 5098.9,
+  "med_pkts": 4352.0,
+  "med_dur": 8603.71,
+  "mean_dur": 44819.54,
+  "padding_frac": 0.1838,
+  "bw_overhead_pct": 22.5,
+  "lat_overhead_pct": 32613.7
+ },
+ "breakpad": {
+  "traces": 1900,
+  "mean_pkts": 21382.7,
+  "med_pkts": 14787.5,
+  "med_dur": 20.72,
+  "mean_dur": 26.5,
+  "padding_frac": 0.8156,
+  "bw_overhead_pct": 413.8,
+  "lat_overhead_pct": -21.2
+ },
+ "eph": {
+  "traces": 1900,
+  "mean_pkts": 6486.2,
+  "med_pkts": 5435.0,
+  "med_dur": 26.59,
+  "mean_dur": 30.2,
+  "padding_frac": 0.3584,
+  "bw_overhead_pct": 55.9,
+  "lat_overhead_pct": 1.1
+ }
+}

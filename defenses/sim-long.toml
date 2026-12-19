@@ -1,0 +1,16 @@
+[sim]
+base_dataset = "/workspace/ta/data/subset-95x5x4"
+trace_length = 60_000
+events_multiplier = 100
+network.rtt_in_ms = [10, 100]
+network.packets_per_sec = [100_000, 100_000]
+seed = "0"
+stop_after_all_normal_packets_processed = true
+
+[sim.client]
+padding_budget = [1_000, 2_000]
+padding_frac = [0.95, 0.95]
+
+[sim.server]
+padding_budget = [1_000, 3_000]
+padding_frac = [0.95, 0.95]
