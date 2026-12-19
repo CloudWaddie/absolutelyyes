@@ -49,18 +49,40 @@ def load_trace(path, max_len, need_size=True):
             "s": np.asarray(ss, dtype=np.float32)}
 
 
+CHANNELS = 6
+
+
 def featurize(tr, L):
+    """Six channels: direction, signed log size, log IAT, same-direction log IAT,
+    cumulative signed bytes, log elapsed time."""
     t, d, s = tr["t"], tr["d"], tr["s"]
     n = len(t)
-    dt = np.zeros(n, dtype=np.float32)
-    dt[1:] = np.diff(t) / 1e6  # ms
-    dt = np.log1p(np.clip(dt, 0, 5000))
+    raw_dt = np.zeros(n, dtype=np.float32)
+    if n > 1:
+        raw_dt[1:] = np.clip(np.diff(t) / 1e6, 0, 5000)
+    dt = np.log1p(raw_dt)
+    sdt = np.zeros(n, dtype=np.float32)
+    last = {}
+    for i in range(n):
+        key = d[i]
+        j = last.get(key)
+        if j is None:
+            sdt[i] = dt[i]
+        else:
+            sdt[i] = np.log1p(min((t[i] - t[j]) / 1e6, 5000.0))
+        last[key] = i
     sz = np.log1p(np.abs(s)) * np.sign(d)
-    out = np.zeros((3, L), dtype=np.float32)
+    cum = np.cumsum(d * np.log1p(np.abs(s)))
+    cum = cum / (np.abs(cum).max() + 1e-6)
+    elapsed = np.log1p(np.clip(t - t[0], 0, None) / 1e9)
+    out = np.zeros((CHANNELS, L), dtype=np.float32)
     m = min(n, L)
     out[0, :m] = d[:m]
     out[1, :m] = sz[:m] / 10.0
     out[2, :m] = dt[:m] / 8.0
+    out[3, :m] = sdt[:m] / 8.0
+    out[4, :m] = cum[:m]
+    out[5, :m] = elapsed[:m] / 6.0
     return out, m
 
 
@@ -68,7 +90,6 @@ def scan_dataset(root, classes, min_visits):
     items = []
     for c in classes:
         files = sorted(glob.glob(os.path.join(root, str(c), "*.log")))
-        # filename "<class>-<subpage>-<visit>.log"
         per = {}
         for f in files:
             base = os.path.basename(f)[:-4]
@@ -80,9 +101,10 @@ def scan_dataset(root, classes, min_visits):
             except ValueError:
                 continue
             per.setdefault(sub, []).append(f)
-        subpages = sorted(k for k, v in per.items() if len(v) >= min_visits)
-        for sub in subpages:
-            for f in per[sub][: min_visits * 3]:
+        for sub, fl in sorted(per.items()):
+            if len(fl) < min_visits:
+                continue
+            for f in sorted(fl)[:12]:
                 items.append((c, sub, f))
     return items
 
@@ -120,7 +142,7 @@ class ChannelAttention(nn.Module):
 class WFNet(nn.Module):
     def __init__(self, n_classes, ch=96, drop=0.25):
         super().__init__()
-        self.stem = nn.Sequential(nn.Conv1d(3, ch, 7, padding=3), nn.BatchNorm1d(ch), nn.GELU())
+        self.stem = nn.Sequential(nn.Conv1d(CHANNELS, ch, 7, stride=8, padding=3), nn.BatchNorm1d(ch), nn.GELU())
         self.blocks = nn.Sequential(*[Block(ch, d, drop=drop) for d in (1, 2, 4, 8)])
         self.attn = ChannelAttention(ch)
         self.head = nn.Sequential(
@@ -223,11 +245,12 @@ def main():
     ap.add_argument("--max-len", type=int, default=3000)
     ap.add_argument("--epochs", type=int, default=60)
     ap.add_argument("--patience", type=int, default=10)
-    ap.add_argument("--batch", type=int, default=64)
+    ap.add_argument("--batch", type=int, default=48)
     ap.add_argument("--lr", type=float, default=3e-3)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="")
     ap.add_argument("--gbr", action="store_true", help="also train gradient-boosted feature attacker")
+    ap.add_argument("--save-probs", default="", help="write .npz with net/gbr probabilities and labels")
     a = ap.parse_args()
 
     torch.manual_seed(a.seed)
@@ -317,6 +340,8 @@ def main():
         m = yte == i
         if m.sum():
             per_class[str(c)] = float((pred[m] == i).mean())
+    if a.save_probs:
+        np.savez(a.save_probs, net=prob, y=yte, classes=np.asarray(classes))
     res = {"attack": "sota-tcn", "acc": round(acc, 4), "ci95": [round(ci[0], 4), round(ci[1], 4)],
            "train": int(len(ytr)), "test": int(len(yte)), "classes": len(classes),
            "val_acc": round(best, 4), "secs": round(time.time() - t0, 1),
@@ -341,6 +366,17 @@ def main():
             gci = wilson(int((gp == yte[:len(Fte)]).sum()), len(Fte))
             res["gbr_acc"] = round(gacc, 4)
             res["gbr_ci95"] = [round(gci[0], 4), round(gci[1], 4)]
+            gp_full = g.predict_proba(np.stack(Fte))
+            if a.save_probs:
+                np.savez(a.save_probs.replace(".npz", "-gbr.npz"), prob=gp_full,
+                         y=yte[:len(Fte)], classes=np.asarray(classes))
+            if gp_full.shape == prob.shape:
+                ens = 0.5 * prob + 0.5 * gp_full
+                ep = ens.argmax(1)
+                eacc = float((ep == yte).mean())
+                eci = wilson(int((ep == yte).sum()), len(yte))
+                res["ens_acc"] = round(eacc, 4)
+                res["ens_ci95"] = [round(eci[0], 4), round(eci[1], 4)]
         except Exception as e:
             res["gbr_error"] = str(e)[:200]
     print(json.dumps(res), flush=True)

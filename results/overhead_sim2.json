@@ -1,0 +1,48 @@
+{
+ "undefended": {
+  "traces": 9076,
+  "mean_pkts": 499.1,
+  "med_dur": 1.35,
+  "padding_frac": 0.0
+ },
+ "front-light": {
+  "traces": 9076,
+  "mean_pkts": 593.4,
+  "med_dur": 1.35,
+  "padding_frac": 0.1589,
+  "bw_overhead_pct": 18.9,
+  "lat_overhead_pct": 0.0
+ },
+ "front-heavy": {
+  "traces": 9076,
+  "mean_pkts": 673.3,
+  "med_dur": 1.35,
+  "padding_frac": 0.2588,
+  "bw_overhead_pct": 34.9,
+  "lat_overhead_pct": 0.0
+ },
+ "eph-med": {
+  "traces": 9076,
+  "mean_pkts": 1161.3,
+  "med_dur": 1.4,
+  "padding_frac": 0.5702,
+  "bw_overhead_pct": 132.7,
+  "lat_overhead_pct": 3.7
+ },
+ "regulator-low": {
+  "traces": 9076,
+  "mean_pkts": 566.2,
+  "med_dur": 200.32,
+  "padding_frac": 0.1185,
+  "bw_overhead_pct": 13.4,
+  "lat_overhead_pct": 14738.52
+ },
+ "interspace": {
+  "traces": 9076,
+  "mean_pkts": 2227.0,
+  "med_dur": 1.35,
+  "padding_frac": 0.7759,
+  "bw_overhead_pct": 346.2,
+  "lat_overhead_pct": 0.0
+ }
+}
