@@ -8,6 +8,22 @@ from collections import Counter
 from pathlib import Path
 from statistics import median
 
+PADDING_LIMITS = {
+    "ripple": (92, 92),
+    "shoal-100": (400, 400),
+    "shoal-240": (960, 960),
+    "shoal-450": (1800, 1800),
+    "shoal-paced": (960, 960),
+    "shoal-gentle": (960, 960),
+    "shoal-asym": (128, 960),
+    "drift-a": (180, 600),
+    "drift-b": (220, 820),
+    "drift-c": (150, 780),
+    "drift-d": (160, 920),
+    "drift-e": (120, 640),
+    "drift-f": (128, 460),
+}
+
 
 def counts(data):
     return tuple(data.count(token) for token in (b",sn,514\n", b",rn,514\n", b",sp,514\n", b",rp,514\n"))
@@ -42,8 +58,10 @@ def measure(folder, reference):
         length = sn + rn + sp + rp
         if not length or length != data.count(b"\n"):
             raise ValueError(f"Invalid simulator output: {folder / name}")
-        if folder.name == "ripple" and max(sp, rp) > 92:
-            raise ValueError(f"Exceeded Ripple limit: {name}")
+        if folder.name in PADDING_LIMITS:
+            up_limit, down_limit = PADDING_LIMITS[folder.name]
+            if sp > up_limit or rp > down_limit:
+                raise ValueError(f"Exceeded {folder.name.capitalize()} limit: {name}")
         mismatches += (sn, rn) != normal
         capped += length >= 60000
         above_window += length > 2000

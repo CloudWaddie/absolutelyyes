@@ -3,6 +3,7 @@ set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/.." && pwd)
 sim=$(realpath "${1:?Maybenot binary required}")
+config=$(realpath "${SIM_CONFIG:-$repo/defenses/replay.toml}")
 cd "${2:?Replay directory required}"
 seed=${3:-0}
 shift $(( $# >= 3 ? 3 : 2 ))
@@ -16,7 +17,7 @@ for name in "$@"; do
         echo "Refusing to mix runs: $dest already exists" >&2
         exit 1
     fi
-    "$sim" sim -c "$repo/defenses/replay.toml" --seed "$seed" \
+    "$sim" sim -c "$config" --seed "$seed" \
         -i "$repo/defenses/$name.def" -o "$dest" > "$dest.log" 2>&1
     diff -u <(cut -f1 manifest.tsv | LC_ALL=C sort) \
         <(find "$dest" -type f -name '*.log' -printf '%P\n' | LC_ALL=C sort)

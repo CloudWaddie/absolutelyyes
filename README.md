@@ -5,6 +5,11 @@ These are **simulations**, not tests of Tor, a deployed VPN, or real users. See
 [measured results and corrections](docs/RESULTS.md) or download the
 [standalone report](docs/replay.html).
 
+**Low-latency follow-up:** [Drift B](defenses/drift-b.def) reduced identification
+from 43.0% with Ripple to 39.1% at 88.1% extra packets. It reduced estimated
+queueing on the tested FIFO links but performed worse under Maybenot's tight
+1,000 packets/s limit. See the [full comparison and constraints](docs/SHOAL.md).
+
 In the corrected 99-label check, the same network retrained separately on each
 simulation identified **64.1%** of held-out visits with no padding, **53.1%** with
 FRONT light and **43.0%** with Ripple. This is a single model seed. Ripple added
@@ -20,6 +25,8 @@ study establishes state-of-the-art performance.
 
 - [Ripple](defenses/ripple.def): a bounded, two-sided padding machine, with the
   [Rust generator](tools/padding.rs) for it and five exploratory client-only variants.
+- [Shoal and Drift](docs/SHOAL.md): twelve Maybenot-only padding configurations with per-direction
+  rate controls and a [FIFO latency stress test](tools/replay_latency.py).
 - [Replay configuration](defenses/replay.toml) and standard Maybenot definitions.
   `front-ft1` denotes FRONT light, `eph-10k` the generated pool.
 - [Input audit](results/replay-audit.json), per-run measurements in `results/`, and

@@ -1,0 +1,67 @@
+{
+  "simulator_seed": 0,
+  "model_seed": 0,
+  "epochs": 12,
+  "batch_size": 64,
+  "window_packets": 2000,
+  "training_pool": 4158,
+  "validation_rows": 519,
+  "test_rows": 1782,
+  "test_page_indices": [
+    2,
+    4,
+    8
+  ],
+  "accuracy": {
+    "noop": 0.640853,
+    "front-ft1": 0.530864,
+    "ripple": 0.429854,
+    "drift-b": 0.390572,
+    "drift-d": 0.438272,
+    "drift-f": 0.442761
+  },
+  "paired_differences_pp": {
+    "ripple minus front-ft1": {
+      "mean": -10.101,
+      "site_bootstrap_95": [
+        -13.692,
+        -6.622
+      ]
+    },
+    "ripple minus noop": {
+      "mean": -21.1,
+      "site_bootstrap_95": [
+        -26.038,
+        -16.33
+      ]
+    },
+    "front-ft1 minus noop": {
+      "mean": -10.999,
+      "site_bootstrap_95": [
+        -15.32,
+        -6.79
+      ]
+    },
+    "drift-b minus ripple": {
+      "mean": -3.928,
+      "site_bootstrap_95": [
+        -7.295,
+        -0.449
+      ]
+    },
+    "drift-d minus ripple": {
+      "mean": 0.842,
+      "site_bootstrap_95": [
+        -2.02,
+        3.816
+      ]
+    },
+    "drift-f minus ripple": {
+      "mean": 1.291,
+      "site_bootstrap_95": [
+        -1.627,
+        4.265
+      ]
+    }
+  }
+}

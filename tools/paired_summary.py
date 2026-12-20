@@ -1,4 +1,4 @@
-"""Aggregate the three fixed, offline privacy checks without publishing site-level data."""
+"""Aggregate fixed offline privacy checks without publishing site-level data."""
 
 import json
 import random
@@ -7,8 +7,8 @@ from pathlib import Path
 from statistics import mean
 
 
-def summarize(folder):
-    names = ("noop", "front-ft1", "ripple")
+def summarize(folder, extra=()):
+    names = ("noop", "front-ft1", "ripple", *extra)
     scores = {}
     for name in names:
         result = json.loads((folder / f"{name}.json").read_text())
@@ -32,7 +32,9 @@ def summarize(folder):
         "accuracy": {k: round(mean(v), 6) for k, v in scores.items()},
         "paired_differences_pp": {},
     }
-    for left, right in [("ripple", "front-ft1"), ("ripple", "noop"), ("front-ft1", "noop")]:
+    pairs = [("ripple", "front-ft1"), ("ripple", "noop"), ("front-ft1", "noop")]
+    pairs.extend((name, "ripple") for name in extra)
+    for left, right in pairs:
         delta = [100 * (a - b) for a, b in zip(scores[left], scores[right], strict=True)]
         rng = random.Random(0)
         samples = sorted(sum(rng.choices(delta, k=99)) / 99 for _ in range(10000))
@@ -44,4 +46,4 @@ def summarize(folder):
 
 
 if __name__ == "__main__":
-    print(json.dumps(summarize(Path(sys.argv[1])), indent=2))
+    print(json.dumps(summarize(Path(sys.argv[1]), sys.argv[2:]), indent=2))

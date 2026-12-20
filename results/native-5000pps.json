@@ -1,0 +1,78 @@
+{
+  "0": {
+    "traces_per_condition": 5940,
+    "normal_timestamps_per_condition": 2896652,
+    "native_peak_added_ms_per_trace": {
+      "ripple": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "shoal-100": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "shoal-240": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "shoal-450": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "shoal-paced": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "shoal-gentle": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "shoal-asym": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "drift-b": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "drift-d": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "drift-f": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      }
+    }
+  }
+}

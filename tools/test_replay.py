@@ -72,6 +72,19 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(count_information([(0, 1), (1, 1)]), 0)
         self.assertEqual(count_information([(0, 1), (1, 2)]), 1)
 
+    def test_asymmetric_endpoint_caps(self):
+        folder = self.root / "shoal-asym"
+        (folder / "0").mkdir(parents=True)
+        reference = {"0/a.log": ((0, 1), 0)}
+        path = folder / "0/a.log"
+        at_limit = b"0,rn,514\n" + 128 * b"1,sp,514\n" + 960 * b"2,rp,514\n"
+        path.write_bytes(at_limit)
+        self.assertEqual(measure(folder, reference)["max_padding_total"], 1088)
+        for direction in ("sp", "rp"):
+            path.write_bytes(at_limit + f"3,{direction},514\n".encode())
+            with self.assertRaisesRegex(ValueError, "Exceeded Shoal-asym"):
+                measure(folder, reference)
+
     def test_site_pairing_and_condition_check(self):
         for name in ("noop", "front-ft1", "ripple"):
             scores = {str(i): (i % 2 + int(name != "ripple")) / 2 for i in range(99)}
