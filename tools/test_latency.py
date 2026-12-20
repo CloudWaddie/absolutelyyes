@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from replay_latency import compare, finish_ms, native_delay, parse
+from replay_latency import compare, finish_ms, native_delay, paired_delays, parse
 
 
 class LatencyTest(unittest.TestCase):
@@ -30,6 +30,17 @@ class LatencyTest(unittest.TestCase):
         ref = parse(b"0,sn,514\n")
         trace = parse(b"0,sn,514\n1000000,sp,514\n")
         np.testing.assert_allclose(compare(ref, trace, [(1, 1)]), [0])
+
+    def test_pairing_distinguishes_recoveries_from_new_delays(self):
+        values = {"base": [10, 0, 2, 0], "new": [0, 1, 5, 0]}
+        result = paired_delays(values, [0, 0, 8, 0], "base")
+        self.assertEqual(result["noop_positive_vs_high"], 1)
+        self.assertEqual(result["new"], {
+            "positive_on_otherwise_unaffected": 1,
+            "positive_on_already_delayed": 1,
+            "avoided_vs_control": 1,
+            "introduced_vs_control": 1,
+        })
 
     def test_fifo_matches_direct_recurrence(self):
         rng = np.random.default_rng(1)

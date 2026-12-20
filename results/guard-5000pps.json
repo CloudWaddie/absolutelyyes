@@ -1,0 +1,64 @@
+{
+  "0": {
+    "traces_per_condition": 5940,
+    "normal_timestamps_per_condition": 2896652,
+    "native_peak_added_ms_per_trace": {
+      "drift-b": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "drift-b-guard": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "drift-b-glide": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "drift-b-reserve": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "drift-b-light": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "drift-b-wide": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "drift-b-coast": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      },
+      "drift-b-ease": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "visits_with_delay": 0
+      }
+    }
+  }
+}

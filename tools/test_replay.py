@@ -101,6 +101,39 @@ class ReplayTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Wrong condition"):
             summarize(self.root)
 
+    def test_pair_against_drift_b_without_historical_controls(self):
+        for name, score in (("drift-b", 0.5), ("drift-b-light", 0.25)):
+            data = {
+                "train": 4158, "test": 1782, "classes": 99, "data": f"seed-0/{name}",
+                "per_class": {str(i): score for i in range(99)}, "acc": score,
+            }
+            (self.root / f"{name}.json").write_text(json.dumps(data))
+        summary = summarize(self.root, ["drift-b-light"], reference="drift-b")
+        diff = summary["paired_differences_pp"]["drift-b-light minus drift-b"]
+        self.assertEqual(diff["site_bootstrap_95"], [-25, -25])
+        with self.assertRaisesRegex(ValueError, "Wrong condition"):
+            summarize(self.root, ["drift-b-light"], reference="drift-b", simulator_seed=2)
+
+    def test_replications_keep_sites_paired_across_seeds(self):
+        folders = [self.root / str(i) for i in range(2)]
+        for seed, folder in enumerate(folders):
+            folder.mkdir()
+            for name in ("drift-b", "drift-b-light"):
+                rates = {
+                    str(i): 0.5 if name == "drift-b" else float((i + seed) % 2)
+                    for i in range(99)
+                }
+                data = {
+                    "train": 4158, "test": 1782, "classes": 99, "data": f"seed-{seed}/{name}",
+                    "per_class": rates, "acc": round(sum(rates.values()) / 99, 4),
+                }
+                (folder / f"{name}.json").write_text(json.dumps(data))
+        summary = summarize(folders[0], ["drift-b-light"], "drift-b", replicates=folders[1:])
+        diff = summary["paired_differences_pp"]["drift-b-light minus drift-b"]
+        self.assertEqual(diff["site_bootstrap_95"], [0, 0])
+        self.assertEqual(summary["accuracy"]["drift-b-light"], 0.5)
+        self.assertEqual(set(summary["accuracy_by_simulator_seed"]), {"0", "1"})
+
 
 if __name__ == "__main__":
     unittest.main()

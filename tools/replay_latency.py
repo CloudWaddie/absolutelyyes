@@ -53,7 +53,27 @@ def quantiles(delays):
     return dict(zip(("median", "p95", "p99", "max"), values.round(4).tolist(), strict=True))
 
 
-def stress(root, seeds, names, native=False):
+def paired_delays(values, existing, control):
+    reference = np.asarray(values[control]) > 0
+    affected = np.asarray(existing) > 0
+    result = {"noop_positive_vs_high": int(affected.sum())}
+    for name, delays in values.items():
+        positive = np.asarray(delays) > 0
+        result[name] = {
+            "positive_on_otherwise_unaffected": int((positive & ~affected).sum()),
+            "positive_on_already_delayed": int((positive & affected).sum()),
+            "avoided_vs_control": int((reference & ~positive).sum()),
+            "introduced_vs_control": int((~reference & positive).sum()),
+        }
+    return result
+
+
+def stress(root, seeds, names, native=False, unconstrained=None, control=None):
+    if unconstrained is not None and (not native or control not in names):
+        raise ValueError("Paired analysis needs --native and --control among the conditions")
+    if (unconstrained is not None and
+            (unconstrained / "manifest.tsv").read_bytes() != (root / "manifest.tsv").read_bytes()):
+        raise ValueError("Different replay inputs")
     scenarios = [(size, up, down) for size in (514, 1420) for up, down in ((10, 50), (50, 200))]
     service = [(size * 0.008 / up, size * 0.008 / down) for size, up, down in scenarios]
     ids = [line.split("\t")[0] for line in (root / "manifest.tsv").read_text().splitlines()]
@@ -64,10 +84,14 @@ def stress(root, seeds, names, native=False):
     for seed in seeds:
         run = root / f"seed-{seed}"
         values = {name: [] for name in names}
+        existing = []
         normal_total = 0
         for trace in ids:
             baseline = parse((run / "noop" / trace).read_bytes())
             normal_total += sum(len(t) for t, _ in baseline)
+            if unconstrained is not None:
+                high = parse((unconstrained / run.name / "noop" / trace).read_bytes())
+                existing.append(native_delay(high, baseline))
             for name in names:
                 candidate = parse((run / name / trace).read_bytes())
                 delay = native_delay(baseline, candidate) if native else compare(baseline, candidate, service)
@@ -81,6 +105,9 @@ def stress(root, seeds, names, native=False):
                     for name, delays in values.items()
                 },
             }
+            if unconstrained is not None:
+                result[seed]["control"] = control
+                result[seed]["paired_delays"] = paired_delays(values, existing, control)
             continue
         result[seed] = {
             "traces_per_condition": len(ids),
@@ -104,5 +131,10 @@ if __name__ == "__main__":
     parser.add_argument("names", nargs="+")
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--native", action="store_true", help="measure simulator timestamps without FIFO")
+    parser.add_argument("--unconstrained", type=Path, help="replay root for the high-capacity no-op")
+    parser.add_argument("--control", help="reference defense for paired delay counts")
     args = parser.parse_args()
-    print(json.dumps(stress(args.root, args.seeds, args.names, args.native), indent=2))
+    if args.control and not args.unconstrained:
+        parser.error("--control requires --unconstrained")
+    result = stress(args.root, args.seeds, args.names, args.native, args.unconstrained, args.control)
+    print(json.dumps(result, indent=2))

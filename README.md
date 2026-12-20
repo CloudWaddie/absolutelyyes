@@ -23,6 +23,8 @@ study establishes state-of-the-art performance.
 
 ## What's included
 
+- [Drift B shared budgets](docs/DRIFT-B.md): seven variants that count ordinary
+  traffic against padding credits, with matched bottleneck and queue measurements.
 - [Ripple](defenses/ripple.def): a bounded, two-sided padding machine, with the
   [Rust generator](tools/padding.rs) for it and five exploratory client-only variants.
 - [Shoal and Drift](docs/SHOAL.md): twelve Maybenot-only padding configurations with per-direction

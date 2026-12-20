@@ -1,0 +1,932 @@
+{
+  "0": {
+    "traces_per_condition": 5940,
+    "identical_normal_timestamps_per_condition": 2896652,
+    "fifo_peak_added_ms_per_trace": {
+      "drift-b": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0803,
+          "p95": 0.4021,
+          "p99": 0.4112,
+          "max": 2.1676
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0005,
+          "p95": 0.0593,
+          "p99": 0.0775,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 1.0191,
+          "p95": 6.816,
+          "p99": 19.0722,
+          "max": 89.4017
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0449,
+          "p95": 0.2063,
+          "p99": 0.2244,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-guard": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0754,
+          "p95": 0.4003,
+          "p99": 0.4112,
+          "max": 2.1676
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0593,
+          "p99": 0.0775,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9465,
+          "p95": 6.816,
+          "p99": 17.04,
+          "max": 77.248
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0349,
+          "p95": 0.2063,
+          "p99": 0.2243,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-glide": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0733,
+          "p95": 0.4002,
+          "p99": 0.4112,
+          "max": 2.1676
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0593,
+          "p99": 0.0775,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9088,
+          "p95": 6.816,
+          "p99": 17.04,
+          "max": 77.248
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0318,
+          "p95": 0.2062,
+          "p99": 0.2242,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-reserve": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0672,
+          "p95": 0.3902,
+          "p99": 0.4112,
+          "max": 1.6448
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0521,
+          "p99": 0.0753,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.8912,
+          "p95": 4.544,
+          "p99": 8.535,
+          "max": 27.264
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0212,
+          "p95": 0.1974,
+          "p99": 0.2222,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-light": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0682,
+          "p95": 0.4002,
+          "p99": 0.4112,
+          "max": 2.1676
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0593,
+          "p99": 0.0775,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.8932,
+          "p95": 6.816,
+          "p99": 17.04,
+          "max": 77.248
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0163,
+          "p95": 0.2062,
+          "p99": 0.2242,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-wide": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0791,
+          "p95": 0.4012,
+          "p99": 0.4112,
+          "max": 2.1676
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0593,
+          "p99": 0.0775,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9851,
+          "p95": 6.816,
+          "p99": 17.04,
+          "max": 77.248
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0408,
+          "p95": 0.2063,
+          "p99": 0.2244,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-coast": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0752,
+          "p95": 0.4003,
+          "p99": 0.4112,
+          "max": 2.1676
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0593,
+          "p99": 0.0775,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9102,
+          "p95": 6.816,
+          "p99": 17.04,
+          "max": 77.248
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0368,
+          "p95": 0.2063,
+          "p99": 0.2243,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-ease": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0772,
+          "p95": 0.4012,
+          "p99": 0.4112,
+          "max": 2.1676
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0593,
+          "p99": 0.0775,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9471,
+          "p95": 6.816,
+          "p99": 17.04,
+          "max": 77.248
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0396,
+          "p95": 0.2063,
+          "p99": 0.2243,
+          "max": 0.4544
+        }
+      ]
+    }
+  },
+  "1": {
+    "traces_per_condition": 5940,
+    "identical_normal_timestamps_per_condition": 2896652,
+    "fifo_peak_added_ms_per_trace": {
+      "drift-b": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0804,
+          "p95": 0.4033,
+          "p99": 0.4954,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0006,
+          "p95": 0.0623,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 1.01,
+          "p95": 6.816,
+          "p99": 17.4219,
+          "max": 82.6925
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0449,
+          "p95": 0.2083,
+          "p99": 0.2244,
+          "max": 0.5112
+        }
+      ],
+      "drift-b-guard": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0752,
+          "p95": 0.4021,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0623,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9349,
+          "p95": 5.68,
+          "p99": 14.425,
+          "max": 49.984
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0327,
+          "p95": 0.2082,
+          "p99": 0.2242,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-glide": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0714,
+          "p95": 0.4012,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0623,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9042,
+          "p95": 5.68,
+          "p99": 14.425,
+          "max": 49.984
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0293,
+          "p95": 0.2082,
+          "p99": 0.2242,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-reserve": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0693,
+          "p95": 0.3941,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0544,
+          "p99": 0.0771,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.902,
+          "p95": 4.544,
+          "p99": 9.088,
+          "max": 25.966
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0238,
+          "p95": 0.2012,
+          "p99": 0.223,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-light": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0651,
+          "p95": 0.4012,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0623,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.8879,
+          "p95": 5.68,
+          "p99": 14.425,
+          "max": 49.984
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0129,
+          "p95": 0.2082,
+          "p99": 0.2242,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-wide": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0791,
+          "p95": 0.4021,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0623,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9792,
+          "p95": 6.429,
+          "p99": 14.768,
+          "max": 49.984
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0399,
+          "p95": 0.2083,
+          "p99": 0.2242,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-coast": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0743,
+          "p95": 0.4021,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0623,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9071,
+          "p95": 5.725,
+          "p99": 14.768,
+          "max": 49.984
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0349,
+          "p95": 0.2082,
+          "p99": 0.2242,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-ease": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0772,
+          "p95": 0.4021,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0623,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9361,
+          "p95": 5.7272,
+          "p99": 14.425,
+          "max": 49.984
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0387,
+          "p95": 0.2082,
+          "p99": 0.2242,
+          "max": 0.4544
+        }
+      ]
+    }
+  },
+  "2": {
+    "traces_per_condition": 5940,
+    "identical_normal_timestamps_per_condition": 2896652,
+    "fifo_peak_added_ms_per_trace": {
+      "drift-b": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0811,
+          "p95": 0.4034,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0013,
+          "p95": 0.0603,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 1.025,
+          "p95": 6.816,
+          "p99": 17.04,
+          "max": 102.24
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0449,
+          "p95": 0.2072,
+          "p99": 0.2251,
+          "max": 0.6248
+        }
+      ],
+      "drift-b-guard": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0763,
+          "p95": 0.4023,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0603,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9409,
+          "p95": 5.8242,
+          "p99": 14.3958,
+          "max": 102.24
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0339,
+          "p95": 0.2071,
+          "p99": 0.2244,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-glide": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0743,
+          "p95": 0.403,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0603,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9088,
+          "p95": 5.68,
+          "p99": 14.103,
+          "max": 102.24
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0308,
+          "p95": 0.2071,
+          "p99": 0.2244,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-reserve": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0692,
+          "p95": 0.3931,
+          "p99": 0.4112,
+          "max": 1.2336
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0553,
+          "p99": 0.0772,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9,
+          "p95": 4.544,
+          "p99": 8.6289,
+          "max": 19.4442
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0228,
+          "p95": 0.202,
+          "p99": 0.2224,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-light": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0672,
+          "p95": 0.4023,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0603,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.898,
+          "p95": 5.68,
+          "p99": 14.103,
+          "max": 102.24
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0158,
+          "p95": 0.2071,
+          "p99": 0.2251,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-wide": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0792,
+          "p95": 0.4031,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0603,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.987,
+          "p95": 6.282,
+          "p99": 14.768,
+          "max": 102.24
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0409,
+          "p95": 0.2071,
+          "p99": 0.2251,
+          "max": 0.4544
+        }
+      ],
+      "drift-b-coast": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.076,
+          "p95": 0.403,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0603,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9088,
+          "p95": 5.8691,
+          "p99": 14.768,
+          "max": 102.24
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0367,
+          "p95": 0.2071,
+          "p99": 0.2251,
+          "max": 0.568
+        }
+      ],
+      "drift-b-ease": [
+        {
+          "bytes": 514,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.0773,
+          "p95": 0.403,
+          "p99": 0.4112,
+          "max": 2.4672
+        },
+        {
+          "bytes": 514,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0,
+          "p95": 0.0603,
+          "p99": 0.0782,
+          "max": 0.0822
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 10,
+          "down_mbps": 50,
+          "median": 0.9412,
+          "p95": 6.051,
+          "p99": 14.3958,
+          "max": 102.24
+        },
+        {
+          "bytes": 1420,
+          "up_mbps": 50,
+          "down_mbps": 200,
+          "median": 0.0387,
+          "p95": 0.2071,
+          "p99": 0.2251,
+          "max": 0.4544
+        }
+      ]
+    }
+  }
+}

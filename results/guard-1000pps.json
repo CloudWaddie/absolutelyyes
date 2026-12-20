@@ -1,0 +1,344 @@
+{
+  "0": {
+    "traces_per_condition": 5940,
+    "normal_timestamps_per_condition": 2896652,
+    "native_peak_added_ms_per_trace": {
+      "drift-b": {
+        "median": 0.0,
+        "p95": 914.0,
+        "p99": 16188.0,
+        "max": 160749.0,
+        "visits_with_delay": 453
+      },
+      "drift-b-guard": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 303.0,
+        "max": 17631.0,
+        "visits_with_delay": 73
+      },
+      "drift-b-glide": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 970.0,
+        "max": 15663.0,
+        "visits_with_delay": 87
+      },
+      "drift-b-reserve": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 1209.0,
+        "max": 17216.0,
+        "visits_with_delay": 93
+      },
+      "drift-b-light": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 14048.0,
+        "visits_with_delay": 47
+      },
+      "drift-b-wide": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 1318.0,
+        "max": 22486.0,
+        "visits_with_delay": 126
+      },
+      "drift-b-coast": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 11064.0,
+        "max": 122273.0,
+        "visits_with_delay": 196
+      },
+      "drift-b-ease": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 8516.0,
+        "max": 42998.0,
+        "visits_with_delay": 187
+      }
+    },
+    "control": "drift-b",
+    "paired_delays": {
+      "noop_positive_vs_high": 166,
+      "drift-b": {
+        "positive_on_otherwise_unaffected": 357,
+        "positive_on_already_delayed": 96,
+        "avoided_vs_control": 0,
+        "introduced_vs_control": 0
+      },
+      "drift-b-guard": {
+        "positive_on_otherwise_unaffected": 8,
+        "positive_on_already_delayed": 65,
+        "avoided_vs_control": 380,
+        "introduced_vs_control": 0
+      },
+      "drift-b-glide": {
+        "positive_on_otherwise_unaffected": 9,
+        "positive_on_already_delayed": 78,
+        "avoided_vs_control": 370,
+        "introduced_vs_control": 4
+      },
+      "drift-b-reserve": {
+        "positive_on_otherwise_unaffected": 8,
+        "positive_on_already_delayed": 85,
+        "avoided_vs_control": 367,
+        "introduced_vs_control": 7
+      },
+      "drift-b-light": {
+        "positive_on_otherwise_unaffected": 4,
+        "positive_on_already_delayed": 43,
+        "avoided_vs_control": 406,
+        "introduced_vs_control": 0
+      },
+      "drift-b-wide": {
+        "positive_on_otherwise_unaffected": 52,
+        "positive_on_already_delayed": 74,
+        "avoided_vs_control": 327,
+        "introduced_vs_control": 0
+      },
+      "drift-b-coast": {
+        "positive_on_otherwise_unaffected": 53,
+        "positive_on_already_delayed": 143,
+        "avoided_vs_control": 337,
+        "introduced_vs_control": 80
+      },
+      "drift-b-ease": {
+        "positive_on_otherwise_unaffected": 42,
+        "positive_on_already_delayed": 145,
+        "avoided_vs_control": 336,
+        "introduced_vs_control": 70
+      }
+    }
+  },
+  "1": {
+    "traces_per_condition": 5940,
+    "normal_timestamps_per_condition": 2896652,
+    "native_peak_added_ms_per_trace": {
+      "drift-b": {
+        "median": 0.0,
+        "p95": 1430.0,
+        "p99": 19767.0,
+        "max": 152561.0,
+        "visits_with_delay": 484
+      },
+      "drift-b-guard": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 414.0,
+        "max": 19374.0,
+        "visits_with_delay": 78
+      },
+      "drift-b-glide": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 1657.0,
+        "max": 24806.0,
+        "visits_with_delay": 102
+      },
+      "drift-b-reserve": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 1748.0,
+        "max": 22292.0,
+        "visits_with_delay": 108
+      },
+      "drift-b-light": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 19641.0,
+        "visits_with_delay": 53
+      },
+      "drift-b-wide": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 1887.0,
+        "max": 21040.0,
+        "visits_with_delay": 142
+      },
+      "drift-b-coast": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 12661.0,
+        "max": 96995.0,
+        "visits_with_delay": 195
+      },
+      "drift-b-ease": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 6803.0,
+        "max": 44481.0,
+        "visits_with_delay": 191
+      }
+    },
+    "control": "drift-b",
+    "paired_delays": {
+      "noop_positive_vs_high": 166,
+      "drift-b": {
+        "positive_on_otherwise_unaffected": 377,
+        "positive_on_already_delayed": 107,
+        "avoided_vs_control": 0,
+        "introduced_vs_control": 0
+      },
+      "drift-b-guard": {
+        "positive_on_otherwise_unaffected": 10,
+        "positive_on_already_delayed": 68,
+        "avoided_vs_control": 408,
+        "introduced_vs_control": 2
+      },
+      "drift-b-glide": {
+        "positive_on_otherwise_unaffected": 16,
+        "positive_on_already_delayed": 86,
+        "avoided_vs_control": 384,
+        "introduced_vs_control": 2
+      },
+      "drift-b-reserve": {
+        "positive_on_otherwise_unaffected": 17,
+        "positive_on_already_delayed": 91,
+        "avoided_vs_control": 381,
+        "introduced_vs_control": 5
+      },
+      "drift-b-light": {
+        "positive_on_otherwise_unaffected": 3,
+        "positive_on_already_delayed": 50,
+        "avoided_vs_control": 431,
+        "introduced_vs_control": 0
+      },
+      "drift-b-wide": {
+        "positive_on_otherwise_unaffected": 60,
+        "positive_on_already_delayed": 82,
+        "avoided_vs_control": 342,
+        "introduced_vs_control": 0
+      },
+      "drift-b-coast": {
+        "positive_on_otherwise_unaffected": 54,
+        "positive_on_already_delayed": 141,
+        "avoided_vs_control": 355,
+        "introduced_vs_control": 66
+      },
+      "drift-b-ease": {
+        "positive_on_otherwise_unaffected": 48,
+        "positive_on_already_delayed": 143,
+        "avoided_vs_control": 349,
+        "introduced_vs_control": 56
+      }
+    }
+  },
+  "2": {
+    "traces_per_condition": 5940,
+    "normal_timestamps_per_condition": 2896652,
+    "native_peak_added_ms_per_trace": {
+      "drift-b": {
+        "median": 0.0,
+        "p95": 1305.0,
+        "p99": 18189.0,
+        "max": 203198.0,
+        "visits_with_delay": 478
+      },
+      "drift-b-guard": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 747.0,
+        "max": 20825.0,
+        "visits_with_delay": 86
+      },
+      "drift-b-glide": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 1952.0,
+        "max": 22027.0,
+        "visits_with_delay": 106
+      },
+      "drift-b-reserve": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 2110.0,
+        "max": 19409.0,
+        "visits_with_delay": 106
+      },
+      "drift-b-light": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 32.0,
+        "max": 21673.0,
+        "visits_with_delay": 64
+      },
+      "drift-b-wide": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 2554.0,
+        "max": 21976.0,
+        "visits_with_delay": 146
+      },
+      "drift-b-coast": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 12638.0,
+        "max": 141703.0,
+        "visits_with_delay": 191
+      },
+      "drift-b-ease": {
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 9998.0,
+        "max": 94333.0,
+        "visits_with_delay": 203
+      }
+    },
+    "control": "drift-b",
+    "paired_delays": {
+      "noop_positive_vs_high": 166,
+      "drift-b": {
+        "positive_on_otherwise_unaffected": 365,
+        "positive_on_already_delayed": 113,
+        "avoided_vs_control": 0,
+        "introduced_vs_control": 0
+      },
+      "drift-b-guard": {
+        "positive_on_otherwise_unaffected": 11,
+        "positive_on_already_delayed": 75,
+        "avoided_vs_control": 392,
+        "introduced_vs_control": 0
+      },
+      "drift-b-glide": {
+        "positive_on_otherwise_unaffected": 11,
+        "positive_on_already_delayed": 95,
+        "avoided_vs_control": 373,
+        "introduced_vs_control": 1
+      },
+      "drift-b-reserve": {
+        "positive_on_otherwise_unaffected": 9,
+        "positive_on_already_delayed": 97,
+        "avoided_vs_control": 377,
+        "introduced_vs_control": 5
+      },
+      "drift-b-light": {
+        "positive_on_otherwise_unaffected": 4,
+        "positive_on_already_delayed": 60,
+        "avoided_vs_control": 414,
+        "introduced_vs_control": 0
+      },
+      "drift-b-wide": {
+        "positive_on_otherwise_unaffected": 54,
+        "positive_on_already_delayed": 92,
+        "avoided_vs_control": 332,
+        "introduced_vs_control": 0
+      },
+      "drift-b-coast": {
+        "positive_on_otherwise_unaffected": 52,
+        "positive_on_already_delayed": 139,
+        "avoided_vs_control": 344,
+        "introduced_vs_control": 57
+      },
+      "drift-b-ease": {
+        "positive_on_otherwise_unaffected": 49,
+        "positive_on_already_delayed": 154,
+        "avoided_vs_control": 335,
+        "introduced_vs_control": 60
+      }
+    }
+  }
+}

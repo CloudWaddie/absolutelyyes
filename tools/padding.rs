@@ -1,8 +1,9 @@
 use enum_map::enum_map;
 use maybenot::{
-    Machine,
+    Machine, Timer,
     action::Action,
     constants::STATE_END,
+    counter::{Counter, Operation},
     dist::{Dist, DistType},
     event::Event,
     state::{State, Trans},
@@ -103,6 +104,17 @@ fn shoal(limit: u64, spacing: Option<f64>) -> Machine {
     Machine::new(4 * limit, 0.0, 0, 0.0, states).unwrap()
 }
 
+fn drift_timeout(floor: f64, median: f64) -> Dist {
+    Dist::new(
+        DistType::LogNormal {
+            mu: median.ln(),
+            sigma: 1.6,
+        },
+        floor,
+        40_000.,
+    )
+}
+
 fn drift(floor: f64, scale: f64, limit: u64, yield_on_send: bool) -> Machine {
     let choose = || vec![Trans(1, 0.25), Trans(2, 0.5), Trans(3, 0.25)];
     let mut states = vec![State::new(enum_map! {
@@ -117,18 +129,69 @@ fn drift(floor: f64, scale: f64, limit: u64, yield_on_send: bool) -> Machine {
             Event::LimitReached => vec![Trans(STATE_END, 1.0)],
             _ => vec![],
         });
-        let timeout = Dist::new(
-            DistType::LogNormal {
-                mu: median.ln(),
-                sigma: 1.6,
-            },
-            floor,
-            40_000.,
-        );
+        let timeout = drift_timeout(floor, median);
         active.action = Some(padding(timeout, Some(uniform(12., limit as f64))));
         states.push(active);
     }
     Machine::new(limit, 0.0, 0, 0.0, states).unwrap()
+}
+
+fn drift_guard(floor: f64, scale: f64, low: u64, high: u64) -> Machine {
+    guarded_drift(floor, scale, low, high, None)
+}
+
+fn guarded_drift(
+    floor: f64,
+    scale: f64,
+    low: u64,
+    high: u64,
+    coast: Option<(f64, f64, u64)>,
+) -> Machine {
+    let start = State::new(enum_map! {
+        Event::NormalSent | Event::NormalRecv => vec![Trans(1, 0.25), Trans(3, 0.5), Trans(5, 0.25)],
+        _ => vec![],
+    });
+    let mut states = vec![start];
+    let medians = [0.2 * scale, scale, 4.0 * scale];
+    let stop = 1 + 2 * medians.len();
+    for median in medians {
+        let active = states.len() + 1;
+        let timeout = drift_timeout(floor, median);
+        for counter in [
+            Counter::new_dist(Operation::Set, uniform(low as f64, high as f64)),
+            Counter::new(Operation::Decrement),
+        ] {
+            let mut phase = State::new(enum_map! {
+                Event::NormalSent | Event::PaddingSent => vec![Trans(active, 1.0)],
+                Event::CounterZero => vec![Trans(stop, 1.0)],
+                _ => vec![],
+            });
+            phase.counter.0 = Some(counter);
+            phase.action = Some(padding(timeout, None));
+            states.push(phase);
+        }
+    }
+    let mut cancel = State::new(enum_map! {
+        Event::NormalSent | Event::NormalRecv | Event::PaddingSent if coast.is_some() => vec![Trans(stop+1, 1.0)],
+        _ => vec![],
+    });
+    cancel.action = Some(Action::Cancel {
+        timer: Timer::Action,
+    });
+    states.push(cancel);
+    let mut cap = high;
+    if let Some((minimum, median, limit)) = coast {
+        let mut slow = State::new(enum_map! {
+            Event::NormalSent | Event::PaddingSent => vec![Trans(stop+1, 1.0)],
+            Event::LimitReached => vec![Trans(STATE_END, 1.0)],
+            _ => vec![],
+        });
+        let timeout = drift_timeout(minimum, median);
+        slow.action = Some(padding(timeout, Some(uniform(12., limit as f64))));
+        states.push(slow);
+        cap += limit;
+    }
+    Machine::new(cap, 0.0, 0, 0.0, states).unwrap()
 }
 
 fn write_def(name: &str, up: &Machine, down: Option<&Machine>) -> io::Result<()> {
@@ -187,6 +250,41 @@ fn main() -> io::Result<()> {
             drift(280., 280., 820, true),
         ),
         (
+            "drift-b-guard",
+            drift(3200., 3000., 220, true),
+            drift_guard(280., 280., 80, 500),
+        ),
+        (
+            "drift-b-glide",
+            drift(3200., 3000., 220, true),
+            drift_guard(520., 640., 60, 720),
+        ),
+        (
+            "drift-b-reserve",
+            drift_guard(3600., 2200., 60, 300),
+            drift_guard(920., 700., 100, 760),
+        ),
+        (
+            "drift-b-light",
+            drift(3200., 3000., 220, true),
+            drift_guard(360., 320., 40, 300),
+        ),
+        (
+            "drift-b-wide",
+            drift(3200., 3000., 220, true),
+            drift_guard(280., 280., 12, 820),
+        ),
+        (
+            "drift-b-coast",
+            drift(3200., 3000., 220, true),
+            guarded_drift(280., 280., 40, 300, Some((1350., 1200., 520))),
+        ),
+        (
+            "drift-b-ease",
+            drift(3200., 3000., 220, true),
+            guarded_drift(280., 280., 80, 500, Some((2400., 1800., 320))),
+        ),
+        (
             "drift-c",
             drift(4800., 3200., 150, false),
             drift(420., 400., 780, true),
@@ -210,4 +308,97 @@ fn main() -> io::Result<()> {
         write_def(name, &up, Some(&down))?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use maybenot::{Framework, MachineId, TriggerAction, TriggerEvent};
+    use std::time::Instant;
+
+    #[test]
+    fn guard_spends_one_credit_per_local_send() {
+        let now = Instant::now();
+        let machine = MachineId::from_raw(0);
+        let mut f =
+            Framework::new([drift_guard(280., 280., 3, 3)], 0., 0., now, rand::rng()).unwrap();
+        let pad = TriggerEvent::PaddingSent { machine };
+        for event in [
+            TriggerEvent::NormalRecv,
+            TriggerEvent::NormalSent,
+            pad.clone(),
+        ] {
+            assert!(matches!(
+                f.trigger_events(&[event], now).next(),
+                Some(TriggerAction::SendPadding {
+                    bypass: false,
+                    replace: true,
+                    ..
+                })
+            ));
+            assert_eq!(
+                f.trigger_events(&[TriggerEvent::NormalRecv, TriggerEvent::TunnelSent], now)
+                    .count(),
+                0
+            );
+        }
+        assert!(matches!(
+            f.trigger_events(&[TriggerEvent::NormalSent], now).next(),
+            Some(TriggerAction::Cancel {
+                timer: Timer::Action,
+                ..
+            })
+        ));
+        assert_eq!(
+            f.trigger_events(&[pad, TriggerEvent::NormalSent], now)
+                .count(),
+            0
+        );
+    }
+
+    #[test]
+    fn coast_waits_for_activity_and_expires_after_its_own_limit() {
+        let now = Instant::now();
+        let machine = MachineId::from_raw(0);
+        let profile = guarded_drift(280., 280., 1, 1, Some((2400., 1800., 12)));
+        let mut f = Framework::new([profile], 0., 0., now, rand::rng()).unwrap();
+        let start = [TriggerEvent::NormalRecv, TriggerEvent::NormalSent];
+        assert!(matches!(
+            f.trigger_events(&start, now).next(),
+            Some(TriggerAction::Cancel { .. })
+        ));
+        assert_eq!(
+            f.trigger_events(&[TriggerEvent::TunnelSent], now).count(),
+            0
+        );
+        let mut event = TriggerEvent::NormalRecv;
+        for _ in 0..12 {
+            assert!(matches!(
+                f.trigger_events(&[event], now).next(),
+                Some(TriggerAction::SendPadding { timeout, .. }) if timeout.as_micros() >= 2400
+            ));
+            event = TriggerEvent::PaddingSent { machine };
+        }
+        assert_eq!(
+            f.trigger_events(&[event, TriggerEvent::NormalSent], now)
+                .count(),
+            0
+        );
+    }
+
+    #[test]
+    fn burst_cancels_pending_padding_in_the_same_batch() {
+        let now = Instant::now();
+        let mut f =
+            Framework::new([drift_guard(280., 280., 2, 2)], 0., 0., now, rand::rng()).unwrap();
+        let burst = [const { TriggerEvent::NormalSent }; 12];
+        assert!(matches!(
+            f.trigger_events(&burst, now).next(),
+            Some(TriggerAction::Cancel {
+                timer: Timer::Action,
+                ..
+            })
+        ));
+        assert_eq!(f.trigger_events(&burst, now).count(), 0);
+    }
 }
