@@ -1,0 +1,10 @@
+diff --git a/crates/maybenot-cli/src/tweak/sim.rs b/crates/maybenot-cli/src/tweak/sim.rs
+index a964a4f..86907f0 100644
+--- a/crates/maybenot-cli/src/tweak/sim.rs
++++ b/crates/maybenot-cli/src/tweak/sim.rs
+@@ -137,3 +137,4 @@ pub fn sim(
+     }
+-    let dataset = read_dataset(base_dataset);
++    let mut dataset = read_dataset(base_dataset);
++    dataset.sort_unstable();
+     info!("read {} traces", dataset.len());

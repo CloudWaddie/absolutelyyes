@@ -24,9 +24,9 @@ def stop_cap(p):
     p.terminate()
     try:
         p.wait(timeout=5)
-    except Exception:
+    except subprocess.TimeoutExpired:
         p.kill()
-    subprocess.run(["sudo", "-n", "pkill", "-x", "tcpdump"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        p.wait(timeout=5)
     time.sleep(0.2)
 
 

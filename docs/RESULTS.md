@@ -1,73 +1,113 @@
-# Results: our attacker vs. Maybenot
+# Maybenot simulation results
 
-All numbers from **traces we collected ourselves** on a Linux cloud box (headless Chromium,
-root packet capture, cold cache per visit, QUIC disabled), then replayed through the Maybenot
-simulator. Nothing here is BigEnough or Tor.
+## Withdrawn comparison
 
-## Dataset
+The original 99-class comparison selected files by matching four digits anywhere
+in the filename. The same digits can describe the class, subpage or visit. The
+[reconstructed audit](../results/replay-audit.json) found **4,997 unique captures
+in 5,940 rows**, including 3,560 rows with the wrong subpage index. All 5,940
+reconstructed entries matched the discarded local copies byte for byte.
 
-| Property | Value |
-|---|---|
-| Classes | 104 monitored (28 adult, 76 other) + 60 unmonitored |
-| Subpages per class | 10 |
-| Visits per subpage | 3–10 (8,600+ usable traces) |
-| Total traces | 9,076 |
-| Split | unseen subpages, 8:2 (6,349 train / 2,727 test) |
-| Chance accuracy | 0.96% |
+| Old split | Held-out indices | Test rows | Also in training pool | Sourced outside held-out indices |
+|---|---|---:|---:|---:|
+| Project model | 2, 4, 8 | 1,782 | 483 | 861 |
+| Reference fold 0 | 8, 9 | 1,188 | 14 | 1,163 |
 
-## The attacker
+These are source-capture overlaps, not necessarily identical randomized simulator
+outputs. The project model also reserved part of its training pool for validation.
+The scores of 87.3% on raw inputs and 83.0%, 72.3% and 74.1% on simulated no-op
+and FRONT variants are **withdrawn**, as is the ranking against DF, RF and TikTok.
+No completed size ablation establishes why the scores differed.
 
-Multi-channel dilated TCN with self-attention (6 channels: direction, signed log size,
-inter-arrival, same-direction inter-arrival, cumulative signed bytes, elapsed time; strided
-stem; four dilated residual blocks; attention over 250 tokens), plus a LightGBM ensemble over
-information-leakage features.
+## Corrected replay
 
-**Clean accuracy: 74.8%** (95% CI 73.1–76.4) at 35 epochs; **70.9%** at the 12-epoch budget used
-for all defense rows below. Data volume is still the binding constraint: 2,876 → 9,076 traces
-moved accuracy 61.4% → 74.8%.
+The archive contains 9,082 monitored logs across 104 labels. For each of the 99
+labels with at least six visits for every one of ten requested paths, the replay
+uses the first six actual visit IDs within each parsed subpage. That gives 5,940
+unique SHA-256 digests, zero index mismatches and zero train/test digest overlap
+under either partition. This checks recorded identities, not the contents returned
+by websites. The background list changed during collection, so the archive's 234
+background logs cannot establish an open-world operating point.
 
-## Result 1 — attacker retrained on defended traces (adaptive, strongest attacker)
+### What Ripple changes
 
-| Defense | Bandwidth | Median load | Accuracy | Drop |
-|---|---|---|---|---|
-| none | — | 1.35 s | **70.9%** | — |
-| FRONT light | +18.9% | 1.35 s | 62.0% | −8.9 |
-| FRONT heavy | +34.9% | 1.35 s | 61.5% | −9.4 |
-| Interspace | +346.2% | 1.35 s | 59.7% | −11.2 |
-| Generated / ephemeral | +132.7% | 1.40 s | 43.1% | −27.8 |
-| RegulaTor | +13.4% | 200.3 s | 35.5% | −35.4 |
+Each endpoint waits for its first normal send or receive, chooses one of three
+lognormal spacing distributions, and draws a uniform action limit from 4 to 92.
+Padding repeats until that limit, then the machine terminates. The limit is local
+to the machine and does not rely on the simulator's budget. There is no blocking
+action. The definition needs cooperation at both endpoints.
 
-## Result 2 — attacker trained clean, pointed at defended traffic (blind attacker)
+The five earlier prototypes run on the client only. Their trigger is `TunnelSent`,
+which can include padding. `tail-l` starts on a send, not at page completion. The
+simulator dealer overrides nonzero machine allowances and applies framework
+fractions; an allowance is **not** a hard ceiling. The simulation requests a stop
+after normal traffic. It cannot measure arbitrary post-session cover traffic.
 
-| Defense | Accuracy | Drop |
-|---|---|---|
-| none | **71.8%** | — |
-| FRONT light | 21.5% | −50.3 |
-| FRONT heavy | 12.0% | −59.8 |
-| Generated / ephemeral | 12.8% | −59.0 |
-| Interspace | 5.4% | −66.4 |
-| RegulaTor | 2.9% | −68.9 |
+The [upstream simulator](https://github.com/maybenot-io/maybenot/blob/539f6457830b8d720af2a0c5b68010fe350e4012/crates/maybenot-cli/src/tweak/sim.rs#L399-L418)
+writes 514 for every logged packet size. The no-op comparison therefore goes
+through the same simulator. Added packets are a ratio of totals, not measured
+network bytes. Trace end is the last logged timestamp, not browser latency.
+The model window and simulator cap are different: 2,000 and 60,000 packets.
 
-## Reading
+### Matched replay costs
 
-- **Randomization wins per byte.** The generated ephemeral set buys a 27.8-point drop for 133%
-  bandwidth; Interspace buys 11.2 points for 346%. Same family of mechanism, ~3× the cost, less
-  than half the effect.
-- **FRONT is cheap and weak**: ~9 points for +19% bandwidth, consistent with the literature.
-- **RegulaTor's headline drop is bought with unusable latency** (200 s median load time).
-- **A blind attacker collapses** under every defense. If the adversary cannot train on defended
-  traffic, even FRONT is worth 50 points. This is the case that matters for a deployed VPN, and
-  it is the strongest argument for defenses of this class.
+The [three simulator seeds](../results/replay-costs.json) yielded 213,840 outputs
+(5,940 × 12 × 3). Each row below averages three per-seed statistics. The last
+column is the 95th percentile of paired end-time differences from the same seed's
+no-op. It is not a percentile of application delays.
 
-## Method notes
+| Configuration | Extra packets | Median end (s) | P95 end change (s) |
+|---|---:|---:|---:|
+| No-op | 0.00% | 1.305 | 0.000 |
+| FRONT light | 19.68% | 1.305 | 0.000 |
+| Ripple | 18.59% | 1.310 | 0.107 |
+| FRONT heavy | 35.74% | 1.305 | 0.000 |
+| Generated pool | 131.10% | 1.365 | 0.241 |
+| RegulaTor low | 13.42% | 183.350 | 1102.997 |
+| Interspace (truncated) | 346.10% | 1.305 | <0.001 |
+| pad-l | 4.74% | 1.308 | 0.030 |
+| pad-h | 7.40% | 1.316 | 0.059 |
+| burst-l | 5.06% | 1.312 | 0.040 |
+| padd-l | 19.59% | 1.335 | 0.120 |
+| tail-l | 65.74% | 2.500 | 20.933 |
 
-- Every row uses the same simulator pipeline; the baseline is a `noop` defense run, never raw
-  traces. Raw traces and simulated traces differ by ~25% of packets because the simulator drops
-  or merges packets whose timing violates its fixed-delay network model.
-- Maybenot's default padding budgets (1,000–3,000 packets) are sized for long Tor circuits. Our
-  page loads average 499 packets, so untuned settings produce absurd overheads (Interspace at
-  +346% is already tuned down). Operating points are stated with each row.
-- 12 epochs for every defense row; the 74.8% clean number uses 35 epochs, so it is not directly
-  comparable to the table's baseline row.
-- No open-world result is reported here: 60 unmonitored sites cannot support TPR at 1% FPR.
-- Single vantage point, single day, datacenter IP. No drift measurement.
+No-op retained all 2,896,652 original packet records in each seed, with the same
+counts per direction for each input. Interspace hit the cap and lost normal
+packets on one trace per seed; all other configurations retained the normal
+counts. These checks do not establish identical packet timing or contents.
+Ripple used fewer packets in aggregate than FRONT light in all three replays,
+but had a higher observed worst-case padding count (184 vs 148 across both ends)
+and a longer tail. Its two endpoints never exceeded 92 padding packets each.
+
+For one coarse diagnostic, empirical mutual information between the label and
+`floor(log2(total packets))` averaged 1.506 bits for no-op, 1.081 for FRONT light
+and 1.021 for Ripple. This is a biased, in-sample histogram estimate using one
+attribute. It does not measure all leakage or substitute for an accuracy test.
+
+## Historical 104-label study
+
+These numbers are from saved JSON, not a new run. This separate study used
+9,076 traces (6,349 in the training pool, 2,727 in test), approximately 70:30.
+An exact row manifest for this older collection was not saved. The raw
+[35-epoch result](../results/sota-9k.json) was 74.77% for the network and
+73.30% for the ensemble. It is not the baseline for the simulated rows.
+
+| Simulation | Added packets | Median trace end | Retrained network | No-op-trained network |
+|---|---:|---:|---:|---:|
+| No-op | — | 1.35 s | 70.88% | 71.80% |
+| FRONT light | 18.9% | 1.35 s | 61.97% | 21.45% |
+| FRONT heavy | 34.9% | 1.35 s | 61.50% | 11.95% |
+| Interspace | 346.2% | 1.35 s | 59.74% | 5.35% |
+| Generated pool | 132.7% | 1.40 s | 43.12% | 12.83% |
+| RegulaTor low | 13.4% | 200.32 s | 35.50% | 2.90% |
+
+Sources: [simulated costs](../results/overhead_sim2.json), `results/def-*.json`
+(12 epochs) and [transfer](../results/transfer.json) (14 epochs). Lower accuracy
+means less identification under that particular test. The two model columns use
+different training setups. They neither establish a strongest attacker nor isolate
+the effect of randomization. The older `bw_overhead_pct` and `lat_overhead_pct`
+field names refer to packet counts and median trace duration. There is no evidence
+for a general 25% packet loss in the simulator.
+
+The separate BigEnough runs in `overhead.json` and `overhead_long.json` used Tor
+traces and different caps. They must not be combined with either browser study.

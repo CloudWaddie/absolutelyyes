@@ -1,0 +1,76 @@
+import hashlib
+import io
+import json
+import tarfile
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+from replay_audit import prepare
+from replay_cost import count_information, measure
+
+
+def add(archive, name, data):
+    entry = tarfile.TarInfo(name)
+    entry.size = len(data)
+    archive.addfile(entry, io.BytesIO(data))
+
+
+class ReplayTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def fixture(self, duplicate=False):
+        path = self.root / "source.tar"
+        with tarfile.open(path, "w") as archive:
+            meta = {"monitored": {"8": {"paths": list(range(10))}}}
+            add(archive, "own/sites.json", json.dumps(meta).encode())
+            for page in range(10):
+                for visit in (9, 8, 6, 4, 2, 0):
+                    size = 1 if duplicate else 1 + 10 * page + visit
+                    data = f"0,s,{size}\n".encode() * 10
+                    add(archive, f"own/8/0008-{page:04}-{visit:04}.log", data)
+        return path
+
+    def test_reused_digits_and_missing_visits(self):
+        out = self.root / "run"
+        with redirect_stdout(io.StringIO()):
+            prepare(self.fixture(), out)
+        audit = json.loads((out / "audit.json").read_text())
+        self.assertGreater(audit["discarded"]["incorrect_page_indices"], 0)
+        self.assertEqual(audit["replay"]["unique_captures"], 60)
+        self.assertEqual(audit["replay"]["reference_split"]["test_rows_in_training_pool"], 0)
+        for line in (out / "manifest.tsv").read_text().splitlines():
+            target, source, digest = line.split("\t")
+            self.assertEqual(target.split("-")[1], source.split("-")[1])
+            self.assertEqual(hashlib.sha256((out / "input" / target).read_bytes()).hexdigest(), digest)
+
+    def test_duplicate_contents_fail(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate capture"):
+            prepare(self.fixture(duplicate=True), self.root / "run")
+
+    def test_padding_limit_and_retention(self):
+        folder = self.root / "ripple"
+        (folder / "0").mkdir(parents=True)
+        reference = {"0/a.log": ((1, 0), 0)}
+        path = folder / "0/a.log"
+        with self.assertRaisesRegex(ValueError, "Unexpected IDs"):
+            measure(folder, reference)
+        path.write_bytes(b"0,sn,514\n" + 92 * b"1,sp,514\n")
+        result = measure(folder, reference)
+        self.assertEqual(result["max_padding_one_side"], 92)
+        self.assertEqual(result["normal_count_mismatches"], 0)
+        path.write_bytes(93 * b"1,sp,514\n")
+        with self.assertRaisesRegex(ValueError, "Exceeded Ripple"):
+            measure(folder, reference)
+
+    def test_count_information(self):
+        self.assertEqual(count_information([(0, 1), (1, 1)]), 0)
+        self.assertEqual(count_information([(0, 1), (1, 2)]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

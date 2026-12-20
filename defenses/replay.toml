@@ -1,0 +1,16 @@
+[sim]
+base_dataset = "input"
+trace_length = 60_000
+events_multiplier = 100
+network.rtt_in_ms = [10, 100]
+network.packets_per_sec = [100_000, 100_000]
+seed = "0"
+stop_after_all_normal_packets_processed = true
+
+[sim.client]
+padding_budget = [100, 300]
+padding_frac = [0.8, 0.8]
+
+[sim.server]
+padding_budget = [150, 400]
+padding_frac = [0.8, 0.8]

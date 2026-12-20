@@ -1,0 +1,72 @@
+{
+  "archive_sha256": "4fbfbd74227d6e736bb3e848534f3132608821b0bfee36922b90c47365ed7b99",
+  "monitored": 9082,
+  "background_excluded": 234,
+  "sites": 104,
+  "visits_per_page_histogram": {
+    "0": 15,
+    "1": 5,
+    "2": 3,
+    "3": 1,
+    "4": 1,
+    "6": 9,
+    "7": 70,
+    "8": 222,
+    "9": 396,
+    "10": 318
+  },
+  "eligible_sites": 99,
+  "discarded": {
+    "rows": 5940,
+    "unique_captures": 4997,
+    "incorrect_page_indices": 3560,
+    "project_split": {
+      "test_page_indices": [
+        2,
+        4,
+        8
+      ],
+      "test_rows": 1782,
+      "test_rows_in_training_pool": 483,
+      "unique_overlapping_captures": 479,
+      "test_rows_sourced_outside_test_pages": 861
+    },
+    "reference_split": {
+      "test_page_indices": [
+        8,
+        9
+      ],
+      "test_rows": 1188,
+      "test_rows_in_training_pool": 14,
+      "unique_overlapping_captures": 14,
+      "test_rows_sourced_outside_test_pages": 1163
+    }
+  },
+  "replay": {
+    "rows": 5940,
+    "unique_captures": 5940,
+    "incorrect_page_indices": 0,
+    "project_split": {
+      "test_page_indices": [
+        2,
+        4,
+        8
+      ],
+      "test_rows": 1782,
+      "test_rows_in_training_pool": 0,
+      "unique_overlapping_captures": 0,
+      "test_rows_sourced_outside_test_pages": 0
+    },
+    "reference_split": {
+      "test_page_indices": [
+        8,
+        9
+      ],
+      "test_rows": 1188,
+      "test_rows_in_training_pool": 0,
+      "unique_overlapping_captures": 0,
+      "test_rows_sourced_outside_test_pages": 0
+    }
+  },
+  "manifest_sha256": "a96a58dc4c93032abfe2f2b4ecda62c4b975b2f0ab2ba48d53a717dc6c282762"
+}
