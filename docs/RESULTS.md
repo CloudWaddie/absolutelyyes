@@ -84,6 +84,45 @@ For one coarse diagnostic, empirical mutual information between the label and
 and 1.021 for Ripple. This is a biased, in-sample histogram estimate using one
 attribute. It does not measure all leakage or substitute for an accuracy test.
 
+### Matched privacy check
+
+| Simulation | Correct out of 1,782 | Accuracy | Extra packets, seed 0 |
+|---|---:|---:|---:|
+| No-op | 1,142 | 64.09% | — |
+| FRONT light | 946 | 53.09% | 19.72% |
+| Ripple | 766 | 42.99% | 18.61% |
+
+[Ripple reduced identification by 10.10 percentage points relative to FRONT
+light](../results/replay-privacy.json) (paired site bootstrap 95% interval:
+6.62–13.69 points). It reduced identification by 21.10 points relative to no-op.
+The narrower conclusion is that it performed better here against this model at
+slightly lower aggregate packet cost, not that it dominates FRONT on every cost
+or defeats all detectors. See the [standalone report](replay.html).
+
+The offline comparison fixes the existing project network and trains separate
+instances for no-op, FRONT light and Ripple. It uses simulation seed 0 and model
+seed 0 only. **Three simulator seeds for cost do not mean three model runs per
+condition.** The same 3,639 fit, 519 validation and 1,782 test IDs occur in the
+same order under all three conditions. The held-out subpage indices are 2, 4 and
+8. Validation is a random subset of the training pool, not a separate set of
+unseen paths. The test split was used in exploratory work, so this comparison
+is not a prospective replication.
+
+The model is the network alone, not the feature ensemble. It sees at most 2,000
+packets, with direction but no explicit padding indicator. This cuts off the
+ends of 225 no-op, 248 FRONT and 247 Ripple traces across all partitions. Costs
+use the full simulator outputs. The fit uses 12 epochs, batch size 64 and the
+existing validation-based checkpoint rule, with Python 3.12.3, NumPy 2.5.5 and
+PyTorch 2.16.0+cpu. The runtime used four PyTorch threads per job and logged
+epoch progress. An earlier attempt with an external thread cap stalled in the
+backward pass and contributed no results.
+
+`tools/paired_summary.py` checks each aggregate against the 99 equally weighted
+site scores. It takes 10,000 paired resamples of the 99 labels (seed 0), keeping
+all 18 test visits per sampled site together. The percentile interval describes
+variation across these labels, not new training seeds, dates, captures, network
+conditions or a representative population of sites.
+
 ## Historical 104-label study
 
 These numbers are from saved JSON, not a new run. This separate study used

@@ -2,7 +2,14 @@
 
 Offline evaluation of padding defenses on traffic metadata from automated browser visits.
 These are **simulations**, not tests of Tor, a deployed VPN, or real users. See
-[measured results and corrections](docs/RESULTS.md).
+[measured results and corrections](docs/RESULTS.md) or download the
+[standalone report](docs/replay.html).
+
+In the corrected 99-label check, the same network retrained separately on each
+simulation identified **64.1%** of held-out visits with no padding, **53.1%** with
+FRONT light and **43.0%** with Ripple. This is a single model seed. Ripple added
+slightly fewer packets on average, but more in the worst case and with a longer
+simulated tail.
 
 **Correction:** the original 5,940-row comparison accidentally reused captures across
 subpages. Its accuracy scores and detector ranking are withdrawn. The separate 9,076-row

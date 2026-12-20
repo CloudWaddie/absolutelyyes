@@ -7,6 +7,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
+from paired_summary import summarize
 from replay_audit import prepare
 from replay_cost import count_information, measure
 
@@ -70,6 +71,22 @@ class ReplayTest(unittest.TestCase):
     def test_count_information(self):
         self.assertEqual(count_information([(0, 1), (1, 1)]), 0)
         self.assertEqual(count_information([(0, 1), (1, 2)]), 1)
+
+    def test_site_pairing_and_condition_check(self):
+        for name in ("noop", "front-ft1", "ripple"):
+            scores = {str(i): (i % 2 + int(name != "ripple")) / 2 for i in range(99)}
+            data = {
+                "train": 4158, "test": 1782, "classes": 99, "data": f"seed-0/{name}",
+                "per_class": scores, "acc": round(sum(scores.values()) / 99, 4),
+            }
+            path = self.root / f"{name}.json"
+            path.write_text(json.dumps(data))
+        diff = summarize(self.root)["paired_differences_pp"]["ripple minus front-ft1"]
+        self.assertEqual(diff["site_bootstrap_95"], [-50, -50])
+        data["data"] = "seed-1/ripple"
+        path.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "Wrong condition"):
+            summarize(self.root)
 
 
 if __name__ == "__main__":
