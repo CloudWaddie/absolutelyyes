@@ -5,7 +5,13 @@ These are **simulations**, not tests of Tor, a deployed VPN, or real users. See
 [measured results and corrections](docs/RESULTS.md) or download the
 [standalone report](docs/replay.html).
 
-**Low-latency follow-up:** [Drift B](defenses/drift-b.def) reduced identification
+**Latest Drift B tests:** [Shared padding budgets](docs/DRIFT-B.md) reduced
+simulated bottleneck delays, but none of the seven variants improved privacy.
+Across three simulator seeds, Light reduced delayed visits by 88.4% under the
+1,000 packets/s limit. On the standard replay, identification rose from 40.74%
+to 45.75%. The original machine remains available unchanged.
+
+**Earlier single-seed comparison:** [Drift B](defenses/drift-b.def) reduced identification
 from 43.0% with Ripple to 39.1% at 88.1% extra packets. It reduced estimated
 queueing on the tested FIFO links but performed worse under Maybenot's tight
 1,000 packets/s limit. See the [full comparison and constraints](docs/SHOAL.md).

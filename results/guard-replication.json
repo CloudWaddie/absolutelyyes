@@ -1,0 +1,41 @@
+{
+  "model_seed": 0,
+  "epochs": 12,
+  "batch_size": 64,
+  "window_packets": 2000,
+  "training_pool": 4158,
+  "validation_rows": 519,
+  "test_rows": 1782,
+  "test_page_indices": [
+    2,
+    4,
+    8
+  ],
+  "accuracy": {
+    "drift-b": 0.407407,
+    "drift-b-light": 0.457538
+  },
+  "paired_differences_pp": {
+    "drift-b-light minus drift-b": {
+      "mean": 5.013,
+      "site_bootstrap_95": [
+        2.619,
+        7.37
+      ]
+    }
+  },
+  "accuracy_by_simulator_seed": {
+    "0": {
+      "drift-b": 0.390572,
+      "drift-b-light": 0.46633
+    },
+    "1": {
+      "drift-b": 0.437149,
+      "drift-b-light": 0.460157
+    },
+    "2": {
+      "drift-b": 0.394501,
+      "drift-b-light": 0.446128
+    }
+  }
+}

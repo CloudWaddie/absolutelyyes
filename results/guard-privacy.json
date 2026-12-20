@@ -1,0 +1,76 @@
+{
+  "simulator_seed": 0,
+  "model_seed": 0,
+  "epochs": 12,
+  "batch_size": 64,
+  "window_packets": 2000,
+  "training_pool": 4158,
+  "validation_rows": 519,
+  "test_rows": 1782,
+  "test_page_indices": [
+    2,
+    4,
+    8
+  ],
+  "accuracy": {
+    "drift-b": 0.390572,
+    "drift-b-guard": 0.444444,
+    "drift-b-glide": 0.463524,
+    "drift-b-reserve": 0.470819,
+    "drift-b-light": 0.46633,
+    "drift-b-wide": 0.418631,
+    "drift-b-coast": 0.460718,
+    "drift-b-ease": 0.419192
+  },
+  "paired_differences_pp": {
+    "drift-b-guard minus drift-b": {
+      "mean": 5.387,
+      "site_bootstrap_95": [
+        1.852,
+        8.979
+      ]
+    },
+    "drift-b-glide minus drift-b": {
+      "mean": 7.295,
+      "site_bootstrap_95": [
+        4.097,
+        10.494
+      ]
+    },
+    "drift-b-reserve minus drift-b": {
+      "mean": 8.025,
+      "site_bootstrap_95": [
+        4.265,
+        11.728
+      ]
+    },
+    "drift-b-light minus drift-b": {
+      "mean": 7.576,
+      "site_bootstrap_95": [
+        3.928,
+        11.223
+      ]
+    },
+    "drift-b-wide minus drift-b": {
+      "mean": 2.806,
+      "site_bootstrap_95": [
+        -0.281,
+        5.78
+      ]
+    },
+    "drift-b-coast minus drift-b": {
+      "mean": 7.015,
+      "site_bootstrap_95": [
+        3.535,
+        10.55
+      ]
+    },
+    "drift-b-ease minus drift-b": {
+      "mean": 2.862,
+      "site_bootstrap_95": [
+        -0.393,
+        6.061
+      ]
+    }
+  }
+}

@@ -5,6 +5,54 @@ connections without adding a blocking action. The original [Drift B
 definition](../defenses/drift-b.def) is unchanged. No DAITA software, deployed
 traffic or live VPN was used.
 
+**None of the seven variants beat Drift B on identification accuracy.**
+Light is the clearest low-delay tradeoff. Across three simulation seeds it
+reduced the number of visits with any added delay under the 1,000 packets/s
+constraint by 88.4%, but the model correctly identified 5.01 percentage
+points more visits on the standard replay. Wide is the more promising
+compromise for a further test. It avoided 1,001 of 1,415 delayed trace runs
+and introduced none. Its privacy estimate is based on only one simulator seed.
+
+## Privacy results
+
+The [matched check](../results/guard-privacy.json) uses the same model
+architecture and split as the [earlier study](RESULTS.md#matched-privacy-check),
+retrained separately per condition. Lower identification is better. The
+intervals use 10,000 paired site resamples and are exploratory, not corrected
+for selecting among variants. A range crossing zero does not establish
+equivalence.
+
+| Profile | Identification, seed 0 | Change from Drift B (percentage points) | 95% interval |
+|---|---:|---:|---:|
+| Drift B | 39.06% | — | — |
+| Wide | 41.86% | +2.81 | −0.28 to +5.78 |
+| Ease | 41.92% | +2.86 | −0.39 to +6.06 |
+| Guard | 44.44% | +5.39 | +1.85 to +8.98 |
+| Coast | 46.07% | +7.02 | +3.54 to +10.55 |
+| Glide | 46.35% | +7.30 | +4.10 to +10.49 |
+| Light | 46.63% | +7.58 | +3.93 to +11.22 |
+| Reserve | 47.08% | +8.03 | +4.27 to +11.73 |
+
+For the [replication](../results/guard-replication.json), only the simulator
+seed varies. The model seed, training procedure and 1,782 test visit IDs
+remain fixed. The same 99 site labels appear in each run; we average each
+site's results across the seeds before resampling sites. Light's mean increase
+was **5.01 points** (95% interval 2.62–7.37). This is not a replication on
+fresh sites, dates or model initializations.
+
+| Simulator seed | Drift B | Light |
+|---|---:|---:|
+| 0 | 39.06% | 46.63% |
+| 1 | 43.71% | 46.02% |
+| 2 | 39.45% | 44.61% |
+| Mean | 40.74% | 45.75% |
+
+The identification results use the standard high-capacity simulation, **not**
+the constrained timing runs. They do not estimate identification on a
+congested link. The model observes up to 2,000 packets; at seed 0 that window
+cut off 94 held-out traces for Drift B and 77 for Light. The repeated use of
+this split and unverified final page contents limit generalization.
+
 ## Why change the send budget?
 
 On the 4,158 development captures, 335 visits had a later normal packet with
